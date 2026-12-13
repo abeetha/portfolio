@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio – Glass UI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top left, #5b3df5, transparent 40%),
+                  radial-gradient(circle at bottom right, #00ffd5, transparent 40%),
+                  #05070f;
+      color: #e5e7eb;
+      min-height: 100vh;
+    }
+
+    /* NAVBAR */
+    .nav {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(14px);
+      background: rgba(255,255,255,0.08);
+      border-radius: 14px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .logo span {
+      background: linear-gradient(135deg,#7c7cff,#00ffd5);
+      color: #000;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .nav a:not(.cta) {
+      margin: 0 12px;
+      text-decoration: none;
+      color: #d1d5db;
+      font-size: 14px;
+    }
+
+    a.cta, .actions a {
+      display: inline-block;
+      font: 13.3333px Arial, sans-serif;
+      color: #000;
+      text-decoration: none;
+    }
+
+    .nav .cta {
+      background: linear-gradient(135deg,#7c7cff,#00ffd5);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      max-width: 1200px;
+      margin: 60px auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      padding: 0 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.1);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      line-height: 1.2;
+      margin: 0 0 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg,#7c7cff,#00ffd5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 520px;
+      color: #9ca3af;
+      margin-bottom: 24px;
+    }
+
+    .actions button, .actions a {
+      margin-right: 10px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .primary {
+      background: linear-gradient(135deg,#7c7cff,#00ffd5);
+    }
+
+    .actions .secondary {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+    }
+
+    .stats {
+      display: flex;
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.08);
+      padding: 16px;
+      border-radius: 14px;
+      min-width: 120px;
+    }
+
+    .stat strong { font-size: 20px; }
+
+    /* CARD */
+    .card {
+      backdrop-filter: blur(18px);
+      background: rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .card h3 { margin-top: 0; }
+
+    .tag {
+      display: inline-block;
+      margin: 6px 6px 0 0;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      font-size: 12px;
+    }
+
+    .card .cta {
+      text-align: center;
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg,#7c7cff,#00ffd5);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media(max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+    @media(max-width: 760px) {
+      .nav, .nav > div:last-child, .stats, .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .nav a:not(.cta) { margin: 0; }
+      .nav > div:last-child { align-items: center; }
+      .hero { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+      .hero h1 { font-size: clamp(30px, 8vw, 48px); }
+      .actions > * { margin-right: 0; }
+      .stat { flex: 1 1 110px; min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nav">
+    <div class="logo"><span>AA</span> Abeetha Abeysundera</div>
+    <div>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a class="cta" href="#contact">Hire Me</a>
+    </div>
+  </div>
+
+  <section id="about" class="hero">
+    <div>
+      <div class="badge">Available for freelance & full‑time</div>
+      <h1>Hi, I’m <span class="gradient-text">Abeetha Abeysundera</span><br>— a Software Engineer</h1>
+      <p>I build websites, web apps, and mobile apps with clean UI/UX.
+         Tech use: HTML, CSS, React, TailwindCSS, React Native.</p>
+
+      <div class="actions">
+        <a class="primary" href="#projects">View Projects</a>
+        <a class="secondary" href="#contact">Contact</a>
+        <button class="secondary" id="copy-email" aria-live="polite">Copy Email</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><strong>3+</strong><br>Years Building</div>
+        <div class="stat"><strong>20+</strong><br>Projects</div>
+        <div class="stat"><strong>UI/UX</strong><br>Focused</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Software Engineer</h3>
+      <p>Web • Mobile • UI/UX</p>
+      <p><strong>Location:</strong> Sri Lanka</p>
+      <p><strong>Stack:</strong> React, Tailwind, RN</p>
+      <p><strong>Specialty:</strong> Modern UI + Performance</p>
+      <div>
+        <span class="tag">Responsive</span>
+        <span class="tag">Glass UI</span>
+        <span class="tag">Animations</span>
+        <span class="tag">Clean Code</span>
+      </div>
+      <a class="cta" href="#contact">Let’s work together</a>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="hero" style="grid-template-columns:1fr; margin-top:0">
+    <div class="card">
+      <h3>Skills</h3>
+      <div>
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">React</span>
+        <span class="tag">Tailwind</span>
+        <span class="tag">React Native</span>
+        <span class="tag">UI/UX</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="hero" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); margin-top:0">
+    <div class="card">
+      <h3>Portfolio Website</h3>
+      <p>Modern glass UI portfolio built with responsive design.</p>
+      <span class="tag">UI</span><span class="tag">Web</span>
+    </div>
+    <div class="card">
+      <h3>Web Application</h3>
+      <p>Full-stack web app with clean UX and performance focus.</p>
+      <span class="tag">React</span><span class="tag">API</span>
+    </div>
+    <div class="card">
+      <h3>Mobile App</h3>
+      <p>Cross-platform mobile application using React Native.</p>
+      <span class="tag">Mobile</span><span class="tag">RN</span>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="hero" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); margin-top:0">
+    <div class="card"><h3>Web Development</h3><p>Fast, responsive, modern websites.</p></div>
+    <div class="card"><h3>Mobile Development</h3><p>Android & iOS apps with smooth UX.</p></div>
+    <div class="card"><h3>UI/UX Design</h3><p>Clean, user-focused interfaces.</p></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="hero" style="grid-template-columns:1fr; margin-top:0">
+    <div class="card">
+      <h3>Contact Me</h3>
+      <p>Email: <span id="email">abeethaabeysundera@gmail.com</span></p>
+      <p>Available for freelance & full-time roles.</p>
+      <a class="cta" href="mailto:abeethaabeysundera@gmail.com">Get in Touch</a>
+    </div>
+  </section>
+
+  <script>
+    const copyButton = document.getElementById('copy-email');
+    const email = document.getElementById('email');
+    let resetLabel;
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(email.textContent);
+        copyButton.textContent = 'Copied!';
+      } catch {
+        email.scrollIntoView({ block: 'center' });
+        const range = document.createRange();
+        range.selectNodeContents(email);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copyButton.textContent = 'Email selected';
+      }
+      clearTimeout(resetLabel);
+      resetLabel = setTimeout(() => copyButton.textContent = 'Copy Email', 2500);
+    });
+  </script>
+</body>
+</html>
