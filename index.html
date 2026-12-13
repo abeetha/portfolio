@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio – Glass UI</title>
+  <title>Abeetha Abeysundera | Software Engineer | AI &amp; Machine Learning</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: 'Inter', sans-serif;
-      background: radial-gradient(circle at top left, #5b3df5, transparent 40%),
-                  radial-gradient(circle at bottom right, #00ffd5, transparent 40%),
+      background: radial-gradient(ellipse 1000px 950px at top left, #5b3df5, transparent 40%),
+                  radial-gradient(ellipse 1050px 850px at bottom right, #00ffd5, transparent 40%),
                   #05070f;
       color: #e5e7eb;
       min-height: 100vh;
@@ -123,21 +123,6 @@
       color: #fff;
     }
 
-    .stats {
-      display: flex;
-      gap: 16px;
-      margin-top: 30px;
-    }
-
-    .stat {
-      background: rgba(255,255,255,0.08);
-      padding: 16px;
-      border-radius: 14px;
-      min-width: 120px;
-    }
-
-    .stat strong { font-size: 20px; }
-
     /* CARD */
     .card {
       backdrop-filter: blur(18px);
@@ -169,122 +154,310 @@
       cursor: pointer;
     }
 
-    @media(max-width: 900px) {
-      .hero { grid-template-columns: 1fr; }
+    .nav, .nav > div:last-child, .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
     }
-    @media(max-width: 760px) {
-      .nav, .nav > div:last-child, .stats, .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-      }
+
+    .nav a:not(.cta) { margin: 0 6px; }
+    .nav a:hover, summary:hover { color: white; text-decoration: underline; }
+    .actions > * { margin: 0; }
+    .hero, .section { overflow-wrap: anywhere; scroll-margin-top: 24px; }
+    .hero > .card { align-self: center; }
+    .hero h1 { font-size: clamp(32px, 4vw, 48px); }
+    .hero p, .section p, li { line-height: 1.65; color: #d1d5e1; }
+    .section { max-width: 1200px; padding: 0 20px; margin: 64px auto; }
+    h2 { font-size: clamp(24px, 3vw, 32px); margin: 0 0 22px; }
+    h3 { line-height: 1.35; margin-bottom: 12px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+    #skills .card { height: 100%; }
+    .card { border: 1px solid #ffffff14; }
+    .focus { list-style: none; padding: 0; margin: 0; }
+    .focus li { padding: 8px 0; border-top: 1px solid #ffffff20; }
+    .focus li::before { content: "•"; color: #57f1df; margin-right: 12px; }
+    .category { font-size: 13px; color: #72f3e5; font-weight: 600; }
+    .project h3 { margin-top: 12px; font-size: 22px; }
+    .project p, .project li { font-size: 15px; }
+    .project ul { padding-left: 18px; }
+    .project .status { border-left: 2px solid #7c7cff; padding-left: 12px; }
+    details { border-top: 1px solid #ffffff26; margin-top: 20px; }
+    summary { padding: 16px 0; cursor: pointer; color: #90ecff; font-weight: 600; }
+    .preview {
+      display: grid;
+      place-items: center;
+      min-height: 92px;
+      border: 1px dashed #ffffff45;
+      border-radius: 12px;
+      background: #05070f40;
+      margin: 16px 0;
+    }
+    .pending, .preview { font-size: 13px; color: #c3c9d9; line-height: 1.8; }
+    .pending { display: block; }
+    .row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px 0; }
+    .row + .row { border-top: 1px solid #ffffff20; }
+    #contact .card { background: rgba(20,30,49,.82); }
+    #contact a:not(.cta) { color: #92f7ee; }
+    @media(max-width: 900px) {
+      .hero { grid-template-columns: minmax(0, 1fr); }
       .nav a:not(.cta) { margin: 0; }
-      .nav > div:last-child { align-items: center; }
-      .hero { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
-      .hero h1 { font-size: clamp(30px, 8vw, 48px); }
-      .actions > * { margin-right: 0; }
-      .stat { flex: 1 1 110px; min-width: 0; }
+      .hero, .section { margin: 36px auto; gap: 24px; }
+      .card { padding: 20px; }
     }
   </style>
 </head>
 <body>
 
-  <div class="nav">
+  <nav class="nav">
     <div class="logo"><span>AA</span> Abeetha Abeysundera</div>
     <div>
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
-      <a href="#services">Services</a>
+      <a href="#services">Expertise</a>
+      <a href="#articles">Articles</a>
       <a href="#contact">Contact</a>
       <a class="cta" href="#contact">Hire Me</a>
     </div>
-  </div>
+  </nav>
 
   <section id="about" class="hero">
     <div>
-      <div class="badge">Available for freelance & full‑time</div>
-      <h1>Hi, I’m <span class="gradient-text">Abeetha Abeysundera</span><br>— a Software Engineer</h1>
-      <p>I build websites, web apps, and mobile apps with clean UI/UX.
-         Tech use: HTML, CSS, React, TailwindCSS, React Native.</p>
-
+      <div class="badge">Open to engineering opportunities</div>
+      <h1>Software Engineer | <span class="gradient-text">AI &amp; Machine Learning</span></h1>
+      <p>I build software and applied AI solutions that transform data and business problems into practical applications. My portfolio includes machine learning pipelines, document-based AI assistants, REST APIs, predictive analytics, and interactive applications.</p>
       <div class="actions">
         <a class="primary" href="#projects">View Projects</a>
         <a class="secondary" href="#contact">Contact</a>
         <button class="secondary" id="copy-email" aria-live="polite">Copy Email</button>
       </div>
-
-      <div class="stats">
-        <div class="stat"><strong>3+</strong><br>Years Building</div>
-        <div class="stat"><strong>20+</strong><br>Projects</div>
-        <div class="stat"><strong>UI/UX</strong><br>Focused</div>
-      </div>
     </div>
 
     <div class="card">
-      <h3>Software Engineer</h3>
-      <p>Web • Mobile • UI/UX</p>
-      <p><strong>Location:</strong> Sri Lanka</p>
-      <p><strong>Stack:</strong> React, Tailwind, RN</p>
-      <p><strong>Specialty:</strong> Modern UI + Performance</p>
-      <div>
-        <span class="tag">Responsive</span>
-        <span class="tag">Glass UI</span>
-        <span class="tag">Animations</span>
-        <span class="tag">Clean Code</span>
-      </div>
+      <h2>Professional focus</h2>
+      <ul class="focus">
+        <li>Artificial Intelligence</li>
+        <li>Machine Learning</li>
+        <li>Generative AI</li>
+        <li>Backend Development</li>
+        <li>Full-Stack Development</li>
+      </ul>
+      <p>Based in Sri Lanka</p>
       <a class="cta" href="#contact">Let’s work together</a>
     </div>
   </section>
 
-  <!-- SKILLS -->
-  <section id="skills" class="hero" style="grid-template-columns:1fr; margin-top:0">
-    <div class="card">
-      <h3>Skills</h3>
-      <div>
-        <span class="tag">HTML</span>
-        <span class="tag">CSS</span>
-        <span class="tag">JavaScript</span>
-        <span class="tag">React</span>
-        <span class="tag">Tailwind</span>
-        <span class="tag">React Native</span>
-        <span class="tag">UI/UX</span>
+  <section class="section" id="skills">
+    <h2>Technical Skills</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>AI and Machine Learning</h3>
+        <div>
+          <span class="tag">Machine Learning</span>
+          <span class="tag">Supervised Learning</span>
+          <span class="tag">Regression</span>
+          <span class="tag">Classification</span>
+          <span class="tag">Data Preprocessing</span>
+          <span class="tag">Feature Engineering</span>
+          <span class="tag">Model Evaluation</span>
+          <span class="tag">Explainable ML</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Generative AI</h3>
+        <div>
+          <span class="tag">Large Language Model Integration</span>
+          <span class="tag">Retrieval-Augmented Generation (RAG)</span>
+          <span class="tag">Prompt Engineering</span>
+          <span class="tag">Semantic Search</span>
+          <span class="tag">Vector Embeddings</span>
+          <span class="tag">ChromaDB</span>
+          <span class="tag">Ollama Integration</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Programming and Data</h3>
+        <div>
+          <span class="tag">Python</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">Scikit-learn</span>
+          <span class="tag">Matplotlib</span>
+          <span class="tag">Joblib</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Backend and API Development</h3>
+        <div>
+          <span class="tag">FastAPI</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">API Integration</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Frontend Development</h3>
+        <div>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">React</span>
+          <span class="tag">Tailwind CSS</span>
+          <span class="tag">React Native</span>
+          <span class="tag">Streamlit</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Development Tools</h3>
+        <div>
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">Visual Studio Code</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- PROJECTS -->
-  <section id="projects" class="hero" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); margin-top:0">
-    <div class="card">
-      <h3>Portfolio Website</h3>
-      <p>Modern glass UI portfolio built with responsive design.</p>
-      <span class="tag">UI</span><span class="tag">Web</span>
-    </div>
-    <div class="card">
-      <h3>Web Application</h3>
-      <p>Full-stack web app with clean UX and performance focus.</p>
-      <span class="tag">React</span><span class="tag">API</span>
-    </div>
-    <div class="card">
-      <h3>Mobile App</h3>
-      <p>Cross-platform mobile application using React Native.</p>
-      <span class="tag">Mobile</span><span class="tag">RN</span>
+  <section class="section" id="projects">
+    <h2>Featured Projects</h2>
+    <div class="grid">
+      <article class="card project">
+        <div class="category">01 · Machine Learning and Predictive Analytics</div>
+        <h3>Apparel Production Intelligence Platform</h3>
+        <p>Predicts garment production productivity and helps manufacturing teams analyze production performance.</p>
+        <div>
+          <span class="tag">Python</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">Scikit-learn</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">Machine Learning</span>
+        </div>
+        <p class="status"><strong>Regression application</strong><br>The prediction API returns productivity estimates. A verified baseline comparison is pending.</p>
+        <details>
+          <summary>View Case Study</summary>
+          <strong>How the model is evaluated</strong>
+          <ul>
+            <li>Preprocess records from the public UCI Garment Worker Productivity dataset.</li>
+            <li>Evaluate regression predictions on held-out observations using mean absolute error (MAE).</li>
+            <li>Compare prediction errors with a simple median baseline and expose estimates through FastAPI.</li>
+          </ul>
+          <p>MAE measures how far predictions fall from observed productivity on average. A lower value means smaller errors.</p>
+          <div class="preview">Project screenshot · Coming Soon</div>
+        </details>
+        <span class="pending">GitHub Repository · Coming Soon</span>
+        <span class="pending">Live Demo · Coming Soon</span>
+      </article>
+      <article class="card project">
+        <div class="category">02 · Generative AI and RAG</div>
+        <h3>Apparel AI Knowledge Assistant</h3>
+        <p>Helps apparel manufacturing employees find answers in standard operating procedures and quality control PDFs.</p>
+        <div>
+          <span class="tag">Python</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">Streamlit</span>
+          <span class="tag">ChromaDB</span>
+          <span class="tag">MiniLM</span>
+          <span class="tag">RAG</span>
+          <span class="tag">Ollama integration</span>
+          <span class="tag">PyMuPDF</span>
+        </div>
+        <p class="status"><strong>Live local LLM inference verified</strong><br>Ollama 0.40.22 ran qwen2.5:3b locally to answer three apparel QC questions. All 28 automated tests passed.</p>
+        <details>
+          <summary>View Case Study</summary>
+          <strong>Project Result</strong>
+          <p>Live RAG inference verified using Ollama and Qwen2.5:3b. Three apparel QC questions produced evidence-grounded answers with correct PDF filename and page citations. An unrelated question was correctly rejected due to insufficient evidence.</p>
+          <strong>Engineering Highlights</strong>
+          <ul>
+            <li>PyMuPDF extracts PDF text and splits it into chunks that retain their page references.</li>
+            <li>MiniLM creates embeddings for semantic retrieval from a persistent ChromaDB collection.</li>
+            <li>Qwen2.5:3b runs through Ollama to generate evidence-grounded answers with page-level citations.</li>
+            <li>FastAPI serves the health and chat endpoints. Both were verified, and the Streamlit interface displayed actual Qwen-generated answers.</li>
+          </ul>
+          <p>The three answers correctly cited Apparel-QC-SOP.pdf and pages 1, 2 and 3. A question about paid vacation returned an insufficient-evidence response.</p>
+          <strong>Limitations</strong>
+          <p>This is an educational prototype using a synthetic three-page SOP. The live LLM demonstration runs locally and requires Ollama, the downloaded Qwen model and the application services. The static GitHub Pages portfolio does not host the RAG backend.</p>
+          <div class="preview">Project screenshot · Coming Soon</div>
+        </details>
+        <span class="pending">GitHub Repository · Coming Soon</span>
+        <span class="pending">Live Demo · Coming Soon</span>
+      </article>
+      <article class="card project">
+        <div class="category">03 · Machine Learning and Industrial AI</div>
+        <h3>AI-Based Predictive Maintenance</h3>
+        <p>Uses operating conditions and maintenance history to estimate the risk of machine failure within seven days.</p>
+        <div>
+          <span class="tag">Python</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">Scikit-learn</span>
+          <span class="tag">Logistic Regression</span>
+          <span class="tag">Random Forest</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">Streamlit</span>
+          <span class="tag">Joblib</span>
+        </div>
+        <p class="status"><strong>Synthetic-data prototype</strong><br>Test recall was 73.33% and precision was 6.92%. Most alerts were false alarms. No factory validation has been conducted.</p>
+        <details>
+          <summary>View Case Study</summary>
+          <strong>How to interpret the alerts</strong>
+          <ul>
+            <li>Generate 10,000 synthetic observations across 250 machines and split the data by time.</li>
+            <li>Compare three models for imbalanced classification, including Random Forest. Select Logistic Regression and examine feature importance.</li>
+            <li>Serve predictions through a REST API and explore individual risks in an interactive Streamlit dashboard.</li>
+          </ul>
+          <p>The model flagged 73.33% of actual failure cases. Only 6.92% of alerts corresponded to failures. Test ROC-AUC was 0.7851 and average precision (PR-AUC) was 0.1601.</p>
+          <div class="preview">Project screenshot · Coming Soon</div>
+        </details>
+        <span class="pending">GitHub Repository · Coming Soon</span>
+        <span class="pending">Live Demo · Coming Soon</span>
+      </article>
     </div>
   </section>
 
-  <!-- SERVICES -->
-  <section id="services" class="hero" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); margin-top:0">
-    <div class="card"><h3>Web Development</h3><p>Fast, responsive, modern websites.</p></div>
-    <div class="card"><h3>Mobile Development</h3><p>Android & iOS apps with smooth UX.</p></div>
-    <div class="card"><h3>UI/UX Design</h3><p>Clean, user-focused interfaces.</p></div>
+  <section class="section" id="services">
+    <h2>Areas of Expertise</h2>
+    <div class="grid">
+      <div class="card">AI Application Development</div>
+      <div class="card">Machine Learning Solutions</div>
+      <div class="card">Generative AI and RAG Applications</div>
+      <div class="card">Backend and REST API Development</div>
+      <div class="card">Full-Stack Software Development</div>
+      <div class="card">Data Analytics and Predictive Modeling</div>
+    </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="hero" style="grid-template-columns:1fr; margin-top:0">
+  <section class="section" id="articles">
+    <h2>Technical Articles</h2>
     <div class="card">
-      <h3>Contact Me</h3>
+      <div class="row">
+        <strong>Predicting Apparel Production Productivity Using Machine Learning</strong>
+        <span class="pending">Coming Soon</span>
+      </div>
+      <div class="row">
+        <strong>Building a Document-Based AI Assistant Using RAG and ChromaDB</strong>
+        <span class="pending">Coming Soon</span>
+      </div>
+      <div class="row">
+        <strong>Machine Learning for Predictive Maintenance in Apparel Manufacturing</strong>
+        <span class="pending">Coming Soon</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="card">
+      <h2>Contact &amp; Career Opportunities</h2>
+      <p>I’m interested in AI software engineering, machine learning, backend development and software engineering roles. I’m available for freelance and full-time work.</p>
       <p>Email: <span id="email">abeethaabeysundera@gmail.com</span></p>
-      <p>Available for freelance & full-time roles.</p>
+      <div class="actions">
+        <a href="https://github.com/abeetha">GitHub Profile</a>
+        <span class="pending">LinkedIn Profile · Coming Soon</span>
+        <span class="pending">Download CV · Coming Soon</span>
+      </div>
       <a class="cta" href="mailto:abeethaabeysundera@gmail.com">Get in Touch</a>
     </div>
   </section>
